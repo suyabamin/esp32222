@@ -1,89 +1,56 @@
-#include <ESP32Servo.h>
+#include <ESP32Servo.h>   // ESP32 এর জন্য Servo লাইব্রেরি
 
-Servo servo1;
-Servo servo2;
+Servo myServo;            // Servo object তৈরি
 
-// Servo Pins
-const int servo1Pin = 18;
-const int servo2Pin = 19;
+const int servoPin = 18;  // Servo signal pin GPIO 18
 
 void setup() {
 
+  // Serial Monitor চালু
   Serial.begin(115200);
 
-  // Allocate ESP32 timers
+  // PWM timer allocate
   ESP32PWM::allocateTimer(0);
-  ESP32PWM::allocateTimer(1);
 
-  // Servo frequency
-  servo1.setPeriodHertz(50);
-  servo2.setPeriodHertz(50);
+  // Servo frequency 50Hz সেট
+  myServo.setPeriodHertz(50);
 
-  // Attach servos
-  servo1.attach(servo1Pin, 500, 2400);
-  servo2.attach(servo2Pin, 500, 2400);
+  // Servo attach করা
+  myServo.attach(servoPin, 500, 2400);
 
-  // Initial Position
-  servo1.write(0);
-
-  // Reverse second servo
-  servo2.write(180);
+  // Servo শুরুতে 0 degree এ যাবে
+  myServo.write(0);
 
   delay(1000);
 }
 
 void loop() {
 
-  // =========================
-  // STEP 1
-  // Servo1 rotates 0 -> 90
-  // =========================
-  for (int pos = 0; pos <= 90; pos++) {
+  // ======================
+  // UP
+  // Servo উপরে যাবে
+  // 0 → 180 degree
+  // ======================
+  for (int pos = 0; pos <= 100; pos++) {
 
-    servo1.write(pos);
+    myServo.write(pos);   // Servo move
 
-    delay(15);
+    delay(15);            // Smooth movement
   }
 
-  delay(500);
+  delay(10000);
 
-  // =========================
-  // STEP 2
-  // Servo2 rotates same direction
-  // =========================
-  for (int pos = 0; pos <= 90; pos++) {
+  // ======================
+  // DOWN
+  // Servo নিচে আসবে
+  // 180 → 0 degree
+  // ======================
+  for (int pos = 100; pos >= 0; pos--) {
 
-    // Reverse angle
-    servo2.write(180 - pos);
+    myServo.write(pos);   // Servo move
 
-    delay(15);
+    delay(15);            // Smooth movement
   }
 
-  delay(500);
-
-  // =========================
-  // STEP 3
-  // Servo2 ফিরে আসবে
-  // =========================
-  for (int pos = 90; pos >= 0; pos--) {
-
-    servo2.write(180 - pos);
-
-    delay(15);
-  }
-
-  delay(500);
-
-  // =========================
-  // STEP 4
-  // Servo1 ফিরে আসবে
-  // =========================
-  for (int pos = 90; pos >= 0; pos--) {
-
-    servo1.write(pos);
-
-    delay(15);
-  }
-
-  delay(500);
+  delay(10000);
 }
