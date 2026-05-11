@@ -1,0 +1,89 @@
+#include <ESP32Servo.h>
+
+Servo servo1;
+Servo servo2;
+
+// Servo Pins
+const int servo1Pin = 18;
+const int servo2Pin = 19;
+
+void setup() {
+
+  Serial.begin(115200);
+
+  // Allocate ESP32 timers
+  ESP32PWM::allocateTimer(0);
+  ESP32PWM::allocateTimer(1);
+
+  // Servo frequency
+  servo1.setPeriodHertz(50);
+  servo2.setPeriodHertz(50);
+
+  // Attach servos
+  servo1.attach(servo1Pin, 500, 2400);
+  servo2.attach(servo2Pin, 500, 2400);
+
+  // Initial Position
+  servo1.write(0);
+
+  // Reverse second servo
+  servo2.write(180);
+
+  delay(1000);
+}
+
+void loop() {
+
+  // =========================
+  // STEP 1
+  // Servo1 rotates 0 -> 90
+  // =========================
+  for (int pos = 0; pos <= 90; pos++) {
+
+    servo1.write(pos);
+
+    delay(15);
+  }
+
+  delay(500);
+
+  // =========================
+  // STEP 2
+  // Servo2 rotates same direction
+  // =========================
+  for (int pos = 0; pos <= 90; pos++) {
+
+    // Reverse angle
+    servo2.write(180 - pos);
+
+    delay(15);
+  }
+
+  delay(500);
+
+  // =========================
+  // STEP 3
+  // Servo2 ফিরে আসবে
+  // =========================
+  for (int pos = 90; pos >= 0; pos--) {
+
+    servo2.write(180 - pos);
+
+    delay(15);
+  }
+
+  delay(500);
+
+  // =========================
+  // STEP 4
+  // Servo1 ফিরে আসবে
+  // =========================
+  for (int pos = 90; pos >= 0; pos--) {
+
+    servo1.write(pos);
+
+    delay(15);
+  }
+
+  delay(500);
+}
